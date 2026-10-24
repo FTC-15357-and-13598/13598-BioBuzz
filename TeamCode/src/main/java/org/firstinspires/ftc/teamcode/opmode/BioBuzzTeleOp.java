@@ -78,7 +78,8 @@ public class BioBuzzTeleOp extends LinearOpMode {
         //Initialize Drivetrain
         drivetrain.initialize();
         // Get allaince from start info
-        alliance= allianceData.allianceInstance().getAlliance();
+        //alliance= allianceData.allianceInstance().getAlliance();
+        alliance="Blue"; //Force to blue for now
 
         //Ask operator which alliance they are on
         while (alliance == null){
