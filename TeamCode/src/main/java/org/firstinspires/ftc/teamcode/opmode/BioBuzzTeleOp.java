@@ -136,8 +136,8 @@ public class BioBuzzTeleOp extends LinearOpMode {
 
             //Determine X and Y values to send to drivetrain based on Alliance
             if (alliance == "Blue"){
-                xComponent = gamepad1.left_stick_y;
-                yComponent = gamepad1.left_stick_x;
+                xComponent = -gamepad1.left_stick_x;
+                yComponent = gamepad1.left_stick_y;
             } else {
                 xComponent = gamepad1.left_stick_y * -1;
                 yComponent = gamepad1.left_stick_x *-1;
@@ -145,7 +145,7 @@ public class BioBuzzTeleOp extends LinearOpMode {
             //Call Field Centric void in drivetrain.
             //Commented out field centric
             // TODO Uncomment the below line to go back to robot FC, but then comment the moveRobot line
-            drivetrain.moveRobotFC(xComponent, yComponent, gamepad1.right_stick_x, speedfact);
+            drivetrain.moveRobotFC(xComponent, yComponent, -gamepad1.right_stick_x, speedfact);
             // drivetrain.moveRobot(gamepad1.left_stick_x,-gamepad1.left_stick_y,gamepad1.right_stick_x);
 
                 //update dashboard and telemetry if used

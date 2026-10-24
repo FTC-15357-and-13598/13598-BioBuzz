@@ -13,9 +13,9 @@ public class Constants {
         // ------------------------------------------------------------
 
         // Drivetrain Motors, Define configured name and direction
-        public static final String MOTOR_LF = "leftFrontDrive";
-        public static final DcMotorSimple.Direction LF_Direction =DcMotorSimple.Direction.REVERSE;
-        public static final String MOTOR_LB = "leftBackDrive";
+        public static final String MOTOR_LF = "DT-LF";
+        public static final DcMotorSimple.Direction LF_Direction =DcMotorSimple.Direction.FORWARD;
+        public static final String MOTOR_LB = "DT-LR";
         public static final DcMotorSimple.Direction LB_Direction =DcMotorSimple.Direction.FORWARD;
         public static final String MOTOR_RF = "rightFrontDrive";
         public static final DcMotorSimple.Direction RF_Direction =DcMotorSimple.Direction.FORWARD;
