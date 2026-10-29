@@ -58,6 +58,9 @@ public class BioBuzzTeleOp extends LinearOpMode {
     //get an instances of subsystem classes.
     private MoMoreBotsDrivetrain drivetrain = new MoMoreBotsDrivetrain(this);
 
+    //get instance of shooter
+    private Shooter shooter = new Shooter(this);
+
     public String specimenPosition = null;
     boolean dummy;
     /*TODO read alliance from singleton set by auton*/
@@ -74,7 +77,8 @@ public class BioBuzzTeleOp extends LinearOpMode {
          * These names are critical, label the front of the robot as FRONT. This will be
          * important later! Don't initialize motors or IMU, they are part of the drivetrain.
          */
-
+        //initialize shooter
+        shooter.init();
         //Initialize Drivetrain
         drivetrain.initialize();
         // Get allaince from start info
@@ -108,12 +112,18 @@ public class BioBuzzTeleOp extends LinearOpMode {
             telemetry.addData("Bot heading", drivetrain.heading);
 
             // Gamepad inputs
-            // Do something if a is pressed, something else if was released
-            if (gamepad2.a) {
-            } else if (gamepad2.aWasReleased()) {
+            // run shooter if a is pressed, stop if a was released
+            if (gamepad1.a) {
+                shooter.runShooter();
+            } else if (gamepad1.aWasReleased()) {
+                shooter.stopShooter();
             }
 
-
+            if (gamepad1.right_bumper) {
+                shooter.runSequencer();
+            } else if (gamepad1.rightBumperWasReleased()) {
+                shooter.stopSequencer();
+            }
 
             //Reset Yaw of IMU for FC drive if Driver hits back
             if (gamepad1.start) {

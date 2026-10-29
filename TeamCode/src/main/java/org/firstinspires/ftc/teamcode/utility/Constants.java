@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.utility;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -17,10 +18,10 @@ public class Constants {
         public static final DcMotorSimple.Direction LF_Direction =DcMotorSimple.Direction.FORWARD;
         public static final String MOTOR_LB = "DT-LR";
         public static final DcMotorSimple.Direction LB_Direction =DcMotorSimple.Direction.FORWARD;
-        public static final String MOTOR_RF = "rightFrontDrive";
-        public static final DcMotorSimple.Direction RF_Direction =DcMotorSimple.Direction.FORWARD;
-        public static final String MOTOR_RB = "rightBackDrive";
-        public static final DcMotorSimple.Direction RB_Direction =DcMotorSimple.Direction.FORWARD;
+        public static final String MOTOR_RF = "DT-RF";
+        public static final DcMotorSimple.Direction RF_Direction =DcMotorSimple.Direction.REVERSE;
+        public static final String MOTOR_RB = "DT-RR";
+        public static final DcMotorSimple.Direction RB_Direction =DcMotorSimple.Direction.REVERSE;
 
         //Define name of IMU on Control hub and Control lHub Orientation Logo facing direction need to be revered depending on
         //if robot starts facing the wall or not
@@ -51,10 +52,10 @@ public class Constants {
         public static final double HEADING_MAX_AUTO        = 0.9;     // "default" Maximum Yaw power limit during autonomous
 
         //Constants for OTOS
-        public static final String Otos ="otos"; // Define Devicename for Otos
+        public static final String Otos ="sensor_otos"; // Define Devicename for Otos
 
         //Todo define starting linear and angular scalers, offset on robot and starting pose
-        public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,180); // Offset for Otos mounting on robot
+        public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,-90); // Offset for Otos mounting on robot
         public static final double linearScaler = 1.02;
         public static final double angularScaler = 1.0;
 
@@ -69,14 +70,14 @@ public class Constants {
     }
     public static final class IntakeShooter {
         // Drivetrain Motors, Define configured name and direction
-        public static final String shooterMotor = "shooterMotor1";
+        public static final String shooterMotor = "Shooter";
         public static final DcMotorSimple.Direction shooterDirection =DcMotorSimple.Direction.FORWARD;
 
         public static final String intakeMotor = "intakeMotor";
         public static final DcMotorSimple.Direction intakeDirection =DcMotorSimple.Direction.FORWARD;
 
-        public static final String intakeServo = "intakeServo";
-        public static final Servo.Direction intkServDirec = com.qualcomm.robotcore.hardware.Servo.Direction.FORWARD;
+        public static final String intakeServo = "Sequencer";
+        public static final DcMotor.Direction intkServDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
 
         public static final double shootPower         =0.75;
         public static final double shooterBackUpPower =-0.2;
