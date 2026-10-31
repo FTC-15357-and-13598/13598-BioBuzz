@@ -17,7 +17,7 @@ public class Constants {
         public static final String MOTOR_LF = "DT-LF";
         public static final DcMotorSimple.Direction LF_Direction =DcMotorSimple.Direction.FORWARD;
         public static final String MOTOR_LB = "DT-LR";
-        public static final DcMotorSimple.Direction LB_Direction =DcMotorSimple.Direction.FORWARD;
+        public static final DcMotorSimple.Direction LB_Direction =DcMotorSimple.Direction.REVERSE;
         public static final String MOTOR_RF = "DT-RF";
         public static final DcMotorSimple.Direction RF_Direction =DcMotorSimple.Direction.REVERSE;
         public static final String MOTOR_RB = "DT-RR";
@@ -68,28 +68,29 @@ public class Constants {
 
         public static final double alignGain = 0.1; //gain for auto align
     }
-    public static final class IntakeShooter {
+    public static final class Shooter {
         // Drivetrain Motors, Define configured name and direction
         public static final String shooterMotor = "Shooter";
         public static final DcMotorSimple.Direction shooterDirection =DcMotorSimple.Direction.FORWARD;
 
-        public static final String intakeMotor = "intakeMotor";
-        public static final DcMotorSimple.Direction intakeDirection =DcMotorSimple.Direction.FORWARD;
+        public static final String seqMotor = "Sequencer";
+        public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
 
-        public static final String intakeServo = "Sequencer";
-        public static final DcMotor.Direction intkServDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
-
-        public static final double shootPower         =0.75;
+        public static final double shootPower         =0.67;
         public static final double shooterBackUpPower =-0.2;
+        public static final int shootLimit = 1120;
 
-        public static final double intakePower          =1.0;
-        public static final double intakeRevPower       =-0.2;
+        public static final double seqPwr          =0.5;
+        public static final double seqReversePwr       =-0.2;
 
-        public static final double servoStop    =0.5;
-        public static final double servoShoot   = 0.0;
-        public static final double servoReverse =0.8;
     }
 
+    public static final class Intake {
+        public static final String intakeMotor = "Intake";
+        public static final DcMotorSimple.Direction intakeDir = DcMotorSimple.Direction.REVERSE;
+        public static final double intakePower = 1.0;
+        public static final double intRevPwr = -0.4;
+    }
     public static final class Telemetry {
         public static final boolean showTelemetry       =true;
         public static final boolean showDashBoard       =true;

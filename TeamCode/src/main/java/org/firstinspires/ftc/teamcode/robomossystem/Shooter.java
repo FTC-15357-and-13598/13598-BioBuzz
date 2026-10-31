@@ -18,11 +18,10 @@ public class Shooter {
 
     public void init (){
         //Define and configure hardware
-        Shooter = myOpMode.hardwareMap.get(DcMotorEx.class,Constants.IntakeShooter.shooterMotor);
-        Shooter.setDirection(Constants.IntakeShooter.shooterDirection);
-        sequencer = (DcMotor) myOpMode.hardwareMap.get(Constants.IntakeShooter.intakeServo);
-        sequencer.setDirection(Constants.IntakeShooter.intkServDirec);
-
+        Shooter = myOpMode.hardwareMap.get(DcMotorEx.class,Constants.Shooter.shooterMotor);
+        Shooter.setDirection(Constants.Shooter.shooterDirection);
+        sequencer = (DcMotor) myOpMode.hardwareMap.get(Constants.Shooter.seqMotor);
+        sequencer.setDirection(Constants.Shooter.SeqDirec);
     }
 
     // Declare motor with encoder and servo
@@ -33,28 +32,23 @@ public class Shooter {
     // Define a constructor that allows the OpMode to pass a reference
     private LinearOpMode myOpMode;
 
-
-
     /** This void will be called by both Teleop and Auton to execute periodic items required when
      * other items are not being called by the teleop or auton. Variables declared between this
      * comment and the void are updated by the void for use by the teleop, auton or telemetry
      * class which sends items telemetry or the dashboard
     **/
 
-    public int position, target;
-    public double power;
-    public boolean AtTarget;
-    public String bucketPosition = null;
     public boolean shootAtSpd;
 
     public void periodic(){
 
-        shootAtSpd = (Shooter.getVelocity() >1600.0);
+        shootAtSpd = (Shooter.getVelocity() >Constants.Shooter.shootLimit);
+        myOpMode.telemetry.addData("shooter speed", Shooter.getVelocity());
     }
 
     public void runSequencer (){
-        sequencer.setPower(Constants.IntakeShooter.intakePower);
-        myOpMode.telemetry.addData("Sequencer Power",Constants.IntakeShooter.intakePower);
+        sequencer.setPower(Constants.Shooter.seqPwr);
+        myOpMode.telemetry.addData("Sequencer Power",Constants.Shooter.seqPwr);
     }
 
     public void stopSequencer (){
@@ -63,18 +57,18 @@ public class Shooter {
     }
 
     public void reverseSequencer (){
-        sequencer.setPower(Constants.IntakeShooter.intakeRevPower);
-        myOpMode.telemetry.addData("Sequencer Power",Constants.IntakeShooter.intakeRevPower);
+        sequencer.setPower(Constants.Shooter.seqReversePwr);
+        myOpMode.telemetry.addData("Sequencer Power",Constants.Shooter.seqReversePwr);
     }
 
     public void runShooter(){
-        Shooter.setPower(Constants.IntakeShooter.shootPower);
-        myOpMode.telemetry.addData("Shooter Power",Constants.IntakeShooter.shootPower);
+        Shooter.setPower(Constants.Shooter.shootPower);
+        myOpMode.telemetry.addData("Shooter Power",Constants.Shooter.shootPower);
     }
 
     public void revShooter(){
-        Shooter.setPower(Constants.IntakeShooter.shooterBackUpPower);
-        myOpMode.telemetry.addData("Shooter Power",Constants.IntakeShooter.shooterBackUpPower);
+        Shooter.setPower(Constants.Shooter.shooterBackUpPower);
+        myOpMode.telemetry.addData("Shooter Power",Constants.Shooter.shooterBackUpPower);
     }
 
     public void stopShooter(){
@@ -82,8 +76,12 @@ public class Shooter {
         myOpMode.telemetry.addData("Shooter Power",0.0);
     }
 
+    public void stop_shooting(){
+        stopShooter();
+        stopSequencer();
+    }
 
-
+    //run shooter,run sequencer if at speed
     public void shoot(){
         runShooter();
         if (shootAtSpd) {
