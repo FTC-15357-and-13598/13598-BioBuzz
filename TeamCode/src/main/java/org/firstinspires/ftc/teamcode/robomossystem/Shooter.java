@@ -20,6 +20,7 @@ public class Shooter {
         //Define and configure hardware
         Shooter = myOpMode.hardwareMap.get(DcMotorEx.class,Constants.Shooter.shooterMotor);
         Shooter.setDirection(Constants.Shooter.shooterDirection);
+        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         sequencer = (DcMotor) myOpMode.hardwareMap.get(Constants.Shooter.seqMotor);
         sequencer.setDirection(Constants.Shooter.SeqDirec);
     }

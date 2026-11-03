@@ -76,9 +76,9 @@ public class Constants {
         public static final String seqMotor = "Sequencer";
         public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
 
-        public static final double shootPower         =0.67;
+        public static final double shootPower         =0.47;
         public static final double shooterBackUpPower =-0.2;
-        public static final int shootLimit = 1120;
+        public static final int shootLimit = 1150;
 
         public static final double seqPwr          =0.5;
         public static final double seqReversePwr       =-0.2;
