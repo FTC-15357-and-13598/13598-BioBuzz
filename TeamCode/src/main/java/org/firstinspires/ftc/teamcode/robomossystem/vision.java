@@ -33,11 +33,11 @@ public class vision {
     public double tagHeading(){
         List<AprilTagDetection> currentDetections = aprilTag.getDetections();
 
-        for (AprilTagDetection detection : currentDetections) {
+        /*for (AprilTagDetection detection : currentDetections) {
             if ((detection.metadata != null) && (detection.id == 20 || detection.id == 24)) {
                 return detection.ftcPose.bearing;
                  }
-        }
+        }*/
         return -400;
     }
     // Get distance from tag, return -10 if not found
@@ -45,11 +45,11 @@ public class vision {
     public double tagDistance(){
         List<AprilTagDetection> currentDetections = aprilTag.getDetections();
 
-        for (AprilTagDetection detection : currentDetections) {
+        /*for (AprilTagDetection detection : currentDetections) {
             if ((detection.metadata != null) && (detection.id == 20 || detection.id == 24)) {
                 return detection.ftcPose.range;
             }
-        }
+        }*/
         return -10;
     }
     //Initialize AprilTag processor and vision portal
