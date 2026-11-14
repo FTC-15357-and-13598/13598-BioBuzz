@@ -76,9 +76,10 @@ public class Constants {
         public static final String seqMotor = "Sequencer";
         public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
-        public static final double shootPower         =0.53;
+        public static final double shootPower         =0.51;
         public static final double shooterBackUpPower =-0.2;
-        public static final int shootLimit = 1240;
+        public static final int shootLimit = 1250;
+        public static final int shootLimitHigh = 1450;
 
         public static final double seqPwr          =0.5;
         public static final double seqReversePwr       =-0.2;
@@ -94,7 +95,7 @@ public class Constants {
         public static final String leftFlrServo = "intake_left_servo";
         public static final String rightFlrServo = "intake_right_servo";
         public static final double flrArmUP = .4;
-        public static final double flrArmDn = .335;
+        public static final double flrArmDn = .325; //Was 0.335
 
     }
     public static final class Telemetry {
