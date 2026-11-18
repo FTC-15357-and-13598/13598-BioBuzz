@@ -63,10 +63,8 @@ public class BioBuzzTeleOp extends LinearOpMode {
     //get instance of intake
     private Intake intake = new Intake(this);
 
-    public String specimenPosition = null;
     boolean dummy;
-    /*TODO read alliance from singleton set by auton*/
-    String alliance = null;
+
     // Variables for drivetrain
     double xComponent = 0;
     double yComponent = 0;
@@ -79,30 +77,14 @@ public class BioBuzzTeleOp extends LinearOpMode {
          * These names are critical, label the front of the robot as FRONT. This will be
          * important later! Don't initialize motors or IMU, they are part of the drivetrain.
          */
-        //initialize shooter
+
+       //initialize shooter
         shooter.init();
         //initialize intake
         intake.init();
-        //Initialize Drivetrain
+        //initialize drive train
         drivetrain.initialize();
-        // Get allaince from start info
-        //alliance= allianceData.allianceInstance().getAlliance();
-        alliance = "Blue"; //Force to blue for now
 
-        //Ask operator which alliance they are on
-        while (alliance == null) {
-            if (gamepad1.b) {
-                alliance = "Red";
-            }
-            if (gamepad1.x) {
-                alliance = "Blue";
-            }
-            telemetry.addLine("Please Select which Alliance");
-            telemetry.addLine("Press B for Red and X for Blue");
-            telemetry.update();
-        }
-        telemetry.addData("Selected Alliance", alliance);
-        telemetry.update();
 
 
         waitForStart();
@@ -176,13 +158,10 @@ public class BioBuzzTeleOp extends LinearOpMode {
                 }
 
                 //Determine X and Y values to send to drivetrain based on Alliance
-                if (alliance == "Blue") {
+
                     xComponent = -gamepad1.left_stick_x;
                     yComponent = gamepad1.left_stick_y;
-                } else {
-                    xComponent = gamepad1.left_stick_y * -1;
-                    yComponent = gamepad1.left_stick_x * -1;
-                }
+
                 //Call Field Centric void in drivetrain.
                 //Commented out field centric
                 // TODO Uncomment the below line to go back to robot FC, but then comment the moveRobot line
