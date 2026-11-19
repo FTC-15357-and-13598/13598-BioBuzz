@@ -46,11 +46,12 @@ import java.util.Objects;
 public class BioBuzzAuton extends LinearOpMode {
     //get an instances of subsystem classes.
     private MoMoreBotsDrivetrain drivetrain = new MoMoreBotsDrivetrain(this);
-
     //get instance of shooter
     private Shooter shooter = new Shooter(this);
     //get instance of intake
     private Intake intake = new Intake(this);
+    //create wait timer
+    private ElapsedTime waitTimer = new ElapsedTime();
 
     boolean dummy;
 
@@ -94,13 +95,10 @@ public class BioBuzzAuton extends LinearOpMode {
 
         //Initialize subsystems
         drivetrain.initialize();
-
-       //initialize shooter
+        //initialize shooter
         shooter.init();
         //initialize intake
         intake.init();
-        //initialize drive train
-        drivetrain.initialize();
 
         waitForStart();
 
@@ -178,16 +176,159 @@ public class BioBuzzAuton extends LinearOpMode {
                         step = 9;
                     }
                     break;  //every one must have break
+
                 case 9: //go park
                     shooter.stopShooter();
                     intake.stopIntake();
-                    drivetrain.gotoPosition(116,16,-90,0.3,.5);
-                    drivetrain.gotoPosition(48,10,-90,0.3,.5);
+                    drivetrain.gotoPosition(126,56,-90,0.3,.5);
+                    drivetrain.gotoPosition(116,36,-90,0.3,.5);
+                    drivetrain.gotoPosition(48,18,-90,0.3,.5);
+                    step = 200;
+                    break;  //every one must have break
+
+                case 40: //first position 1
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                    step = 41;
+                    }
+                break;  //every one must have break
+
+                case 41: //first pollen gone
+                    shooter.shoot();
+                    if (!shooter.shootAtSpd) {
+                        step = 42;
+                    }
+                    break;  //every one must have break
+
+                case 42: //waiting to shoot second ball
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 43;
+                    }
+                    break;  //every one must have break
+
+                case 43: //second pollen gone
+                    shooter.shoot();
+                    intake.runIntake();
+                    if (!shooter.shootAtSpd) {
+                        step = 44;
+                    }
+                    break;  //every one must have break
+
+                case 44: //waiting to shoot third ball
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 45;
+                    }
+                    break;  //every one must have break
+
+                case 45: //third pollen gone
+                    shooter.shoot();
+                    if (!shooter.shootAtSpd) {
+                        step = 46;
+                    }
+                    break;  //every one must have break
+
+                case 46: //waiting to shoot fourth ball
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 47;
+                    }
+                    break;  //every one must have break
+
+                case 47: //fourth pollen gone
+                    shooter.shoot();
+                    if (!shooter.shootAtSpd) {
+                        step = 48;
+                    }
+                    break;  //every one must have break
+
+                case 48: //go park
+                    shooter.stopShooter();
+                    intake.stopIntake();
+                    drivetrain.gotoPosition(80,36,-90,0.3,.0);
+                    drivetrain.gotoPosition(30,18,-90,0.3,.5);
+                    step = 200;
+                    break;  //every one must have break
+
+                case 80:  //reset timer to wait for tip
+                    waitTimer.reset();
+                    step=81;
+                    break;  //every one must have break
+
+                case 81: //wait for timer to be 15 seconds
+                    if (waitTimer.seconds() > 15.0){
+                        step =82;
+                    }
+                    break;  //every one must have break
+
+                case 82: //first position 1
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 83;
+                    }
+                    break;  //every one must have break
+
+                case 83: //first pollen gone
+                    shooter.shoot();
+                    if (!shooter.shootAtSpd) {
+                        step = 84;
+                    }
+                    break;  //every one must have break
+
+                case 84: //waiting to shoot second ball
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 85;
+                    }
+                    break;  //every one must have break
+
+                case 85: //second pollen gone
+                    shooter.shoot();
+                    intake.runIntake();
+                    if (!shooter.shootAtSpd) {
+                        step = 86;
+                    }
+                    break;  //every one must have break
+
+                case 86: //waiting to shoot third ball
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 87;
+                    }
+                    break;  //every one must have break
+
+                case 87: //third pollen gone
+                    shooter.shoot();
+                    if (!shooter.shootAtSpd) {
+                        step = 88;
+                    }
+                    break;  //every one must have break
+
+                case 88: //waiting to shoot fourth ball
+                    shooter.shoot();
+                    if (shooter.shootAtSpd) {
+                        step = 89;
+                    }
+                    break;  //every one must have break
+
+                case 89: //fourth pollen gone
+                    shooter.shoot();
+                    if (!shooter.shootAtSpd) {
+                        step = 90;
+                    }
+                    break;  //every one must have break
+
+                case 90: //go park
+                    shooter.stopShooter();
+                    intake.stopIntake();
+                    drivetrain.gotoPosition(20,63,90,0.3,.0);
+                    drivetrain.gotoPosition(20,16,90,0.3,.5);
                     step = 200;
                     break;  //every one must have break
 
                 case 200: //auton over
-                    break;  //every one must have break
+               //     break;  //every one must have break
             }
 
 

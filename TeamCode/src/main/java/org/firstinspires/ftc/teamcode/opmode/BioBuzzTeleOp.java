@@ -51,7 +51,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.robomossystem.*;
 import org.firstinspires.ftc.teamcode.utility.*;
 
-@TeleOp(name="BioBUzz Teleop", group="BioBuzz")
+@TeleOp(name="BioBuzz Teleop", group="BioBuzz")
 
 
 public class BioBuzzTeleOp extends LinearOpMode {
