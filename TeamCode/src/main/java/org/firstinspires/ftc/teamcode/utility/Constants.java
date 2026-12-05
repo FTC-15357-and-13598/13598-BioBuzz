@@ -56,7 +56,7 @@ public class Constants {
 
         //Todo define starting linear and angular scalers, offset on robot and starting pose
         public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,180); // Offset for Otos mounting on robot
-        public static final double linearScaler = 01.02;
+        public static final double linearScaler = 0.9;
         public static final double angularScaler = 1.0;
 
         public static final SparkFunOTOS.Pose2D R1 = new SparkFunOTOS.Pose2D(36,19,180.0); // Starting position red 1
@@ -76,13 +76,16 @@ public class Constants {
         public static final String seqMotor = "Sequencer";
         public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
-        public static final double shootPower         =0.50;
+        public static final double shootPower         =0.495;
         public static final double shooterBackUpPower =-0.2;
-        public static final int shootLimit = 1250;
-        public static final int shootLimitHigh = 1450;
+        public static final int shootLimit = 1155;
+        public static final int shootLimitHigh = 1600;
 
         public static final double seqPwr          =0.5;
         public static final double seqReversePwr       =-0.2;
+        public static final String colorID = "sensor_color";
+        public static final double triggerDistance = 5.75;
+
 
     }
 
